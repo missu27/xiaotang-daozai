@@ -1032,7 +1032,7 @@ impl eframe::App for Shell {
                 if shot.is_none() || changed || interactive {
                     // 输入结束后，短暂的切换过渡仍需逐帧交付。
                     let now=Instant::now();
-                    match daozai::layered::readback_delay(self.readback_at,now,interactive,out.repaint_after,frame_interval {
+                    match daozai::layered::readback_delay(self.readback_at,now,interactive,out.repaint_after,frame_interval) {
                         None=>{
                             self.readback_at=Some(now);
                             let data=if let Some(deadline)=startup_capture {
